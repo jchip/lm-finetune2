@@ -1,0 +1,20 @@
+# Core packages (required)
+torch>=2.0.0
+transformers>=4.35.0
+peft>=0.6.0
+datasets>=2.14.0
+accelerate>=0.23.0
+numpy>=1.24.0
+scipy>=1.11.0
+packaging>=21.0
+tokenizers>=0.14.0
+safetensors>=0.3.0
+huggingface-hub>=0.17.0
+
+# Optional packages (may fail on some systems)
+# Install manually if needed:
+# pip install bitsandbytes  # For 4-bit quantization (may require CUDA toolkit)
+# pip install trl  # For SFTTrainer
+# pip install sentencepiece  # For some tokenizers (requires C++ compiler)
+# pip install protobuf  # For model serialization
+# pip install psutil  # For system monitoring

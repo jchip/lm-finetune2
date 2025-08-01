@@ -1,0 +1,11 @@
+[
+  {
+    "text": "<s>[INST] Explain how to implement a binary search algorithm in Python. [/INST] Here's an efficient binary search implementation in Python:\n\n```python\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    \n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    \n    return -1  # Target not found\n```\n\nTime complexity: O(log n), Space complexity: O(1). The array must be sorted for this to work correctly.</s>"
+  },
+  {
+    "text": "<s>[INST] How do you handle database connections efficiently in Python? [/INST] Use connection pooling and context managers for efficient database handling:\n\n```python\nimport sqlite3\nfrom contextlib import contextmanager\n\n@contextmanager\ndef get_db_connection():\n    conn = sqlite3.connect('database.db')\n    try:\n        yield conn\n        conn.commit()\n    except Exception as e:\n        conn.rollback()\n        raise e\n    finally:\n        conn.close()\n\n# Usage\nwith get_db_connection() as conn:\n    cursor = conn.cursor()\n    cursor.execute('SELECT * FROM users')\n    results = cursor.fetchall()\n```\n\nFor production, use connection pools like SQLAlchemy's pool or psycopg2's pool.</s>"
+  },
+  {
+    "text": "<s>[INST] What's the best way to optimize API performance? [/INST] Here are key API optimization strategies:\n\n1. **Caching**: Implement Redis/Memcached for frequently accessed data\n2. **Database optimization**: Use indexes, query optimization, connection pooling\n3. **Pagination**: Limit response sizes with offset/limit or cursor-based pagination\n4. **Compression**: Enable gzip compression for responses\n5. **Async processing**: Use async/await for I/O operations\n6. **Rate limiting**: Prevent abuse with request throttling\n7. **CDN**: Use CDNs for static content\n8. **Monitoring**: Track response times and error rates\n\nExample with FastAPI:\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.gzip import GZipMiddleware\n\napp = FastAPI()\napp.add_middleware(GZipMiddleware, minimum_size=1000)\n```</s>"
+  }
+]
